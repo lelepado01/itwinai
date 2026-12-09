@@ -1223,7 +1223,7 @@ class Prov4MLLogger(Logger):
         create_svg: bool | None = True,
         log_freq: int | Literal["epoch", "batch"] = "epoch",
         log_on_workers: int | List[int] = 0,
-        create_ro_crate: bool | None = False,
+        create_ro_crate: bool | None = True,
         create_card: bool | None = True,
         metrics_file_type: str = "csv",
         use_compressor: bool = False,
@@ -1369,7 +1369,7 @@ class Prov4MLLogger(Logger):
 
         if kind == "metric":
             self.yprov4ml.log_metric(
-                f"{identifier}_{self._epoch}", float(item), is_output_to=context, step=step
+                identifier, float(item), is_output_to=context, step=step
             )
         elif kind == "flops_pb":
             model, batch = item
